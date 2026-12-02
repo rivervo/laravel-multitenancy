@@ -1,0 +1,38 @@
+[package]
+name = "laravel-multitenancy"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "Unopinionated multitenancy for Laravel Rust: a port of spatie/laravel-multitenancy."
+repository = "https://github.com/rivervo/laravel-multitenancy"
+readme = "README.md"
+keywords = ["laravel", "multitenancy", "tenancy", "saas", "tenant"]
+categories = ["web-programming", "database"]
+include = ["src/**", "database/**", "build.rs", "Cargo.toml", "README.md", "LICENSE.md", "CHANGELOG.md", "rustfmt.toml"]
+
+[features]
+## Enables Laravel's SQLite driver. Applications usually enable their driver on `laravel-rust`
+## themselves, so these features only matter when nothing else selects a driver.
+sqlite = ["laravel-rust/database-sqlite"]
+## Enables Laravel's PostgreSQL driver.
+postgres = ["laravel-rust/database-postgres"]
+## Enables Laravel's MySQL and MariaDB driver.
+mysql = ["laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
+# The context's own values and running a command from a command, which `laravel-rust` keeps
+# internal: the current tenant of a context and `tenants:artisan`.
+laravel_console = { package = "laravel-rust-console", version = "0.1.4", default-features = false }
+laravel_core = { package = "laravel-rust-core", version = "0.1.4", default-features = false }
+serde_json = "1"
+shell-words = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database", "database-sqlite"] }
+
+[package.metadata.docs.rs]
+features = ["sqlite"]
