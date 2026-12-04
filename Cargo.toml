@@ -1,6 +1,6 @@
 [package]
 name = "laravel-multitenancy"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -21,18 +21,18 @@ postgres = ["laravel-rust/database-postgres"]
 mysql = ["laravel-rust/database-mysql"]
 
 [dependencies]
-laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
+laravel-rust = { version = "0.2", default-features = false, features = ["database"] }
 # The context's own values and running a command from a command, which `laravel-rust` keeps
 # internal: the current tenant of a context and `tenants:artisan`.
-laravel_console = { package = "laravel-rust-console", version = "0.1.4", default-features = false }
-laravel_core = { package = "laravel-rust-core", version = "0.1.4", default-features = false }
+laravel_console = { package = "laravel-rust-console", version = "0.2", default-features = false }
+laravel_core = { package = "laravel-rust-core", version = "0.2", default-features = false }
 serde_json = "1"
 shell-words = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["rt"] }
 
 [dev-dependencies]
-laravel-rust = { version = "0.1.4", default-features = false, features = ["database", "database-sqlite"] }
+laravel-rust = { version = "0.2", default-features = false, features = ["database", "database-sqlite"] }
 
 [package.metadata.docs.rs]
 features = ["sqlite"]

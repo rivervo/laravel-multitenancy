@@ -18,7 +18,7 @@
 - [Settings](#settings)
 - [Testing](#testing)
 - [Differences from PHP](#differences-from-php)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## How it differs from laravel-tenancy
@@ -254,7 +254,7 @@ The tests run on SQLite and port the PHP package's tenant, database switching, d
 - `TenantNotFoundForRequestEvent` carries the request's host and path instead of the request.
 - `current_tenant_container_key` has no counterpart: Laravel Rust's container isn't keyed by strings.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - `PrefixCacheTask`: Laravel Rust's cache prefix is set once per application and can't be changed per request yet; this needs support in the framework.
 - `SwitchRouteCacheTask` and `shared_routes_cache`: Laravel Rust has no route cache files.
